@@ -7,21 +7,20 @@ with open("medical_gb_pipeline.pkl", "rb") as f:
     model = pickle.load(f)
 
 def predict_cost(age, sex, bmi, children, smoker, region):
-    # IMPORTANT: match training categories exactly (usually lowercase in insurance.csv)
+    
     row = {
         "age": int(age),
-        "sex": sex,                 # "male"/"female"
+        "sex": sex,                 
         "bmi": float(bmi),
         "children": int(children),
-        "smoker": smoker,           # "yes"/"no"
-        "region": region            # "southeast"/"southwest"/"northwest"/"northeast"
+        "smoker": smoker,           
+        "region": region           
     }
     input_df = pd.DataFrame([row])
     pred = model.predict(input_df)[0]
     return f"Predicted Medical Cost: {pred:,.2f}$"
 
 def clear_inputs():
-    # Return default values in same order as components
     return 18, "male", 16.8, 0, "no", "southeast", ""
 
 css = """
@@ -209,7 +208,6 @@ with gr.Blocks(css=css, theme=gr.themes.Soft()) as app:
         """)
 
         with gr.Row(elem_id="content"):
-            # LEFT: Inputs
             with gr.Column(scale=7):
                 gr.HTML('<div class="section-pill">🧾 User Information</div>')
                 with gr.Column(elem_classes=["card"]):
@@ -230,7 +228,7 @@ with gr.Blocks(css=css, theme=gr.themes.Soft()) as app:
                             label="Region"
                         )
 
-            # RIGHT: Actions + Output
+            
             with gr.Column(scale=5):
                 gr.HTML('<div class="section-pill">⚙️ Actions</div>')
                 with gr.Column(elem_classes=["card"]):
